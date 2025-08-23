@@ -1,0 +1,117 @@
+﻿@model BloodDonorEditViewModel
+
+@{
+    ViewData["Title"] = "Edit Donor";
+}
+
+<h4>Edit the Current BloodDonor</h4>
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            @*Hidden Id*@
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="FullName" class="control-label"></label>
+                        <input asp-for="FullName" class="form-control" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label asp-for="BloodGroup" class="control-label"></label>
+                        <select asp-for="BloodGroup" class="form-control" asp-items="Html.GetEnumSelectList<BloodGroup>()"></select>
+                        <span asp-validation-for="BloodGroup" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label asp-for="ContactNumber" class="control-label"></label>
+                        <input asp-for="ContactNumber" class="form-control" />
+                        <span asp-validation-for="ContactNumber" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label asp-for="DateOfBirth" class="control-label"></label>
+                        <input asp-for="DateOfBirth" class="form-control" type="date" />
+                        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label asp-for="Weight" class="control-label"></label>
+                        <input asp-for="Weight" class="form-control" type="number" min="40" max="150" step="1" />
+                        <span asp-validation-for="Weight" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Email" class="control-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label asp-for="Address" class="control-label"></label>
+                        <textarea asp-for="Address" class="form-control" rows="2"></textarea>
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label asp-for="LastDonationDate" class="control-label"></label>
+                        <input asp-for="LastDonationDate" class="form-control" type="date" />
+                        <span asp-validation-for="LastDonationDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label>Current Picture</label><br />
+                        @if (!string.IsNullOrEmpty(Model.ExistingProfilePicture))
+                        {
+                            <img src="@Model.ExistingProfilePicture"
+                                 width="80"
+                                 height="80"
+                                 class="rounded-circle border mb-2"
+                                 style="object-fit:cover" />
+                        }
+                        else
+                        {
+                            <div class="text-secondary mb-2">
+                                <i class="fas fa-user-circle fa-3x"></i>
+                                <div>No Picture</div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="ProfilePicture">Change Profile Picture</label>
+                        <input asp-for="ProfilePicture" class="form-control" type="file" accept="image/*" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Update" class="btn btn-success" />
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<!-- Include Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<style>
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .btn {
+        margin-right: 0.5rem;
+    }
+
+    .control-label {
+        font-weight: 500;
+    }
+</style>

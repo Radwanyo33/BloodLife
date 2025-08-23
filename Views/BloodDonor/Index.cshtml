@@ -1,9 +1,34 @@
-﻿@model List<BloodDonor>
+﻿@model List<BloodDonorListViewModel>
 @{
     ViewData["Title"] = "Blood Donors";
 }
 
 <h2 class="mb-4">Blood Donor List</h2>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <select name="bloodGroup" class="form-select">
+            <option value="">All Blood Groups</option>
+            @foreach (var group in Enum.GetNames(typeof(BloodGroup)))
+            {
+                <option value="@group">@group</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <input type="text" name="address" class="form-control" placeholder="Search by Address" />
+    </div>
+    <div class="col-md-3">
+        <select name="IsEligibleToDonate" class="form-select">
+            <option value="">All Donor</option>
+            <option value="true">Eligible to Donate</option>
+            <option value="false">Not Eligible to Donate</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
 
 <table class="table table-bordered table-striped">
     <thead class="table-dark">
@@ -12,11 +37,13 @@
             <th>Full Name</th>
             <th>Blood Group</th>
             <th>Contact Number</th>
-            <th>Date of Birth</th>
-            <th>Weight (kg)</th>
+            <th>Age</th>
+            @* <th>Weight (kg)</th> *@
             <th>Email</th>
             <th>Address</th>
             <th>Last Donation Date</th>
+            <th>Eligibility</th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
@@ -37,14 +64,45 @@
                 <td>@donor.FullName</td>
                 <td>@donor.BloodGroup</td>
                 <td>@donor.ContactNumber</td>
-                <td>@donor.DateOfBirth.ToString("yyyy-MM-dd")</td>
-                <td>@donor.Weight</td>
+                <td>@donor.Age</td>
                 <td>@donor.Email</td>
                 <td>@donor.Address</td>
-                <td>@(donor.LastDonationDate.HasValue ? donor.LastDonationDate.Value.ToString("yyyy-MM-dd") : "N/A")</td>
+                <td>@donor.LastDonationDate</td>
+                <td>
+                    @if(donor.IsEligibleToDonate)
+                    {
+                        <span class="badge bg-success">Eligible</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Not Eligible</span>
+                    }
+                </td>
+                <td>
+                    <div class="btn-group" role="group">
+                        <!-- Details Button -->
+                        <a href="@Url.Action("Details", new { id = donor.Id })" class="btn btn-info btn-sm" title="View Details">
+                            <i class="fas fa-eye"></i>
+                        </a>
+
+                        <!-- Edit Button -->
+                        <a href="@Url.Action("Edit", new { id = donor.Id })" class="btn btn-primary btn-sm" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+
+                        <!-- Delete Button -->
+                        <form method="post" action="@Url.Action("Delete", new { id = donor.Id })" onsubmit="return confirm('Are you sure you want to delete this donor?');" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger btn-sm" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
             </tr>
         }
     </tbody>
-</table>    
+</table>
 
-
+<!-- Include Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">

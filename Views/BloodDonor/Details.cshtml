@@ -1,0 +1,51 @@
+﻿@model BloodDonorListViewModel
+@{
+    ViewData["Title"] = "Blood Donor Details";
+    @*var bloodDonor = Model as REDACTED_PROJECT_NAME.Models.BloodDonor;*@
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="row g-0">
+            <div class="col-md-4 text-center p-4">
+                @if (!string.IsNullOrEmpty(Model.ProfilePicture))
+                {
+                    <img src="~/@Model.ProfilePicture" class="img-fluid rounded-circle" style="max-width: 200px; object-fit: cover;" alt="Profile Picture" />
+                }
+                else
+                {
+                    <i class="fas fa-user-circle fa-5x text-secondary"></i>
+                }
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h3 class="card-title">@Model.FullName</h3> <!-- Fixed missing quote -->
+                    <p><strong>Blood Group:</strong> @Model.BloodGroup</p>
+                    <p><strong>Contact Number:</strong> @Model.ContactNumber</p>
+                    <p><strong>Email:</strong> @Model.Email</p>
+                    <p><strong>Address:</strong> @Model.Address</p>
+                    <p><strong>Age:</strong> @Model.Age</p>
+                    <p>
+                        <strong>Last Donation:</strong>
+                        @Model.LastDonationDate
+                    </p>
+                    <p>
+                        <strong>Eligibility to Donate:</strong>
+                        @if (Model.IsEligibleToDonate)
+                        {
+                            <span class="badge bg-success">Eligible</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Not Eligible</span>
+                        }
+                    </p>
+                    <div class="mt-4">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+                        <a asp-action="Index" class="btn btn-primary">Back to List</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
