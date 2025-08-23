@@ -16,7 +16,8 @@ namespace BloodDonor.Mvc.Controllers
         }
         public IActionResult Index()
         {
-            return View();
+            var donors = _context.BloodDonors.ToList();
+            return View(donors);
         }
 
         public IActionResult Create()
@@ -58,13 +59,8 @@ namespace BloodDonor.Mvc.Controllers
                 {
                    await donor.ProfilePicture.CopyToAsync(stream);
                 }
-                donorEntity.ProfilePicture = fileName;
-                //var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot","uploads", fileName);
-                //using(var stream = new FileStream(filePath, FileMode.Create))
-                //{
-                //    donor.ProfilePicture.CopyTo(stream);
-                //}
-                //donorEntity.ProfilePicture = $"/uploads/{fileName}";
+                donorEntity.ProfilePicture = Path.Combine("profiles", fileName);
+
             }
             // Save the blood donor to the database
             _context.BloodDonors.Add(donorEntity);

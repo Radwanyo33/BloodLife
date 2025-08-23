@@ -1,7 +1,50 @@
-﻿
+﻿@model List<BloodDonor>
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Blood Donors";
 }
 
-<h1>Index</h1>
+<h2 class="mb-4">Blood Donor List</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Profile Picture</th>
+            <th>Full Name</th>
+            <th>Blood Group</th>
+            <th>Contact Number</th>
+            <th>Date of Birth</th>
+            <th>Weight (kg)</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Last Donation Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var donor in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(donor.ProfilePicture))
+                    {
+                        <img src="@donor.ProfilePicture" alt="Profile Picture" style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%;" />
+                    }
+                    else
+                    {
+                        <i class="fas fa-user-circle fa-3x text-secondary"></i>
+                        @* <span>No Image</span> *@
+                    }
+                </td>
+                <td>@donor.FullName</td>
+                <td>@donor.BloodGroup</td>
+                <td>@donor.ContactNumber</td>
+                <td>@donor.DateOfBirth.ToString("yyyy-MM-dd")</td>
+                <td>@donor.Weight</td>
+                <td>@donor.Email</td>
+                <td>@donor.Address</td>
+                <td>@(donor.LastDonationDate.HasValue ? donor.LastDonationDate.Value.ToString("yyyy-MM-dd") : "N/A")</td>
+            </tr>
+        }
+    </tbody>
+</table>    
+
 
