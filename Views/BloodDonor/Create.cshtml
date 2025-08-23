@@ -1,16 +1,14 @@
-﻿@model BloodDonor
+﻿@model BloodDonorCreateViewModel
 
 @{
     ViewData["Title"] = "Create";
 }
 
-<h1>Create</h1>
-
-<h4>BloodDonor</h4>
+<h4>Add New BloodDonor</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="Create" method="post">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
                 <label asp-for="FullName" class="control-label"></label>
@@ -51,6 +49,10 @@
                 <label asp-for="LastDonationDate" class="control-label"></label>
                 <input asp-for="LastDonationDate" class="form-control" type ="date" />
                 <span asp-validation-for="LastDonationDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ProfilePicture">Profile Picture</label>
+                <input asp-for="ProfilePicture" class="form-control" type="file" accept="image/*" />
             </div>
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />

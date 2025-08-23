@@ -17,7 +17,7 @@ namespace BloodDonor.Mvc.Models
         public required DateTime DateOfBirth { get; set; }
 
         [Range(40, 150)]
-        [Display(Name ="Weight(kg)")]
+
         public float Weight { get; set; }
 
         [EmailAddress]
