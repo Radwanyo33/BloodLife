@@ -225,6 +225,7 @@ namespace BloodDonor.Mvc.Controllers
             };
             return View(donorViewModel);
         }
+        [HttpDelete]
         [ActionName("DeleteConfirmed")]
         public IActionResult DeleteConfirmed(int id)
         {
